@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monday Check-in</title>
+<meta name="description" content="A weekly text that tells small business owners what's actually safe to spend. A concept by Alex Osborn.">
+<meta property="og:title" content="Monday Check-in">
+<meta property="og:description" content="Your cash, every Monday morning. A concept by Alex Osborn.">
+<meta property="og:image" content="poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--soft:light-dark(#5b6670,#9aa6b1);--line:light-dark(#e3e6e9,#26303a);--panel:light-dark(#f5f6f7,#161c22);--yel:#ffd84a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.mark{width:30px;height:30px;border-radius:8px;background:var(--yel);display:grid;place-items:center;color:#101418;font-weight:800;font-size:15px}
+.by{color:var(--soft);font-size:14px}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.04;letter-spacing:-.03em;margin:40px 0 12px;font-weight:800;text-wrap:balance}
+.lead{font-size:19px;color:var(--soft);max-width:60ch;margin:0 0 26px}
+video{width:100%;border-radius:18px;display:block;background:#101418;aspect-ratio:16/9}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 8px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.main{background:var(--yel);color:#101418}
+.btn.alt{border:1px solid var(--line);color:var(--ink)}
+.btn:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+section{padding-block:34px;border-top:1px solid var(--line);margin-top:34px}
+h2{font-size:28px;letter-spacing:-.02em;margin:0 0 12px;line-height:1.15}
+p{max-width:68ch;margin:0 0 14px}
+.formula{background:var(--yel);color:#101418;border-radius:14px;padding:16px 20px;font-weight:700;margin:6px 0 20px;max-width:68ch}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:600}
+td:first-child{font-weight:700;white-space:nowrap}
+ol,ul{padding-left:22px;max-width:68ch}
+li{margin-bottom:6px}
+a{color:inherit}
+.src{font-size:14px;color:var(--soft)}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding-block:24px;margin-top:20px}
+@media(max-width:600px){td:first-child{white-space:normal}table{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><div class="mark">M</div>Monday Check-in</div>
+  <div class="by">A concept by Alex Osborn</div>
+</div></header>
+
+<main class="wrap">
+  <h1>Small business owners find out about cash problems too late.</h1>
+  <p class="lead">Monday Check-in is a weekly text that tells an owner what's actually safe to spend, who owes them money, and what's coming, so they can act this week instead of at month-end.</p>
+
+  <video controls playsinline preload="metadata" poster="poster.jpg">
+    <source src="monday-checkin.mp4" type="video/mp4">
+  </video>
+
+  <div class="cta">
+    <a class="btn main" href="app/">Try the working tool</a>
+    <a class="btn alt" href="app/#bookkeeper">See the bookkeeper view</a>
+  </div>
+
+  <section>
+    <h2>The problem</h2>
+    <p>Day to day, most owners check their bank balance and guess. That balance doesn't account for payroll on Friday, the supplier bill on Thursday, the taxes they owe, or the client who is 12 days late.</p>
+    <p>The full picture usually shows up at month-end, when the bookkeeper closes the books. By then the overdraft, the late fee or the missed payroll has already happened. There isn't much room for error: the median small business holds just 27 days of cash in reserve.</p>
+    <p>I picked this problem because I kept hearing it on cold calls with Shoreline Systems. Owners were great at their trade but couldn't tell me what was safe to spend that month. For real answers, they leaned on a bookkeeper they only heard from once a month.</p>
+  </section>
+
+  <section>
+    <h2>The tool</h2>
+    <p>The <a href="app/">working version</a> opens with a sample business, Rivera Plumbing &amp; Heating. Every number updates as you edit the bills and invoices.</p>
+    <div class="formula">Safe to spend = the lowest your balance will get in the next four weeks, minus taxes owed and a cushion.</div>
+    <div class="tw"><table>
+      <thead><tr><th>Feature</th><th>Problem it solves</th></tr></thead>
+      <tbody>
+        <tr><td>Safe to spend this week</td><td>The balance looks fine, but it's already spoken for</td></tr>
+        <tr><td>4-week cash path</td><td>Crunches only show up when they hit</td></tr>
+        <tr><td>"What if a client pays late?"</td><td>One slow payer can cause an overdraft weeks later</td></tr>
+        <tr><td>Monday text message</td><td>Owners won't log in to a dashboard, but they read texts</td></tr>
+        <tr><td>Payment reminder draft</td><td>Chasing late invoices feels awkward, so it doesn't happen</td></tr>
+        <tr><td>Bookkeeper view</td><td>The bookkeeper only sees problems at month-end</td></tr>
+      </tbody>
+    </table></div>
+    <p class="src">Sample data. Nothing is actually sent.</p>
+  </section>
+
+  <section>
+    <h2>Why it fits Relay</h2>
+    <p>In my version, the owner types in their bills and invoices. At Relay, almost none of that would need typing. Relay already sees the balance, scheduled payments and transactions, and it connects to QuickBooks and Xero for invoices. It also works with accountants and bookkeepers, so the bookkeeper view fits a channel Relay already has.</p>
+    <p>It's also a reason for owners to hear from Relay every week, not just when something goes wrong.</p>
+    <h2 style="font-size:22px;margin-top:26px">What I'd test next</h2>
+    <ul>
+      <li>Show the Monday text to 10 owners and ask what they'd do differently this week</li>
+      <li>Check whether owners actually send the late-payment reminder</li>
+      <li>Ask 3 bookkeepers whether they'd want this view for every client</li>
+    </ul>
+    <p class="src">Source: <a href="https://www.jpmorganchase.com/institute/all-topics/business-growth-and-entrepreneurship/report-cash-flows-balances-and-buffer-days">JPMorgan Chase Institute, Cash is King: Flows, Balances, and Buffer Days</a> (2016).</p>
+  </section>
+</main>
+<footer><div class="wrap">Built by Alex Osborn, Smith School of Business, Queen's University. Rivera Plumbing &amp; Heating and its numbers are sample data.</div></footer>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monday Check-in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a money tool an owner reads in ten seconds on a Monday
+   IDEA the Monday text from a sharp bookkeeper, plus the ledger behind it
+   PICTURE one big safe-to-spend figure on a yellow slab and a 4-week cash path with its low point
+   COLOUR white ground, ink #101418, warm yellow #ffd84a only behind the key figure, red for shortfalls, slate for quiet
+   TYPE Manrope 800 display + Manrope text
+   LAYOUT laptop: figure + chart left, phone message right; lists beneath in two columns. phone: title, figure, chart, message, lists */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--soft:light-dark(#5b6670,#9aa6b1);--line:light-dark(#e3e6e9,#26303a);--panel:light-dark(#f5f6f7,#161c22);--yel:#ffd84a;--red:light-dark(#c8281e,#ff6b5e);--grn:light-dark(#11795a,#4cc79a);--slate:light-dark(#3b4a57,#b7c3ce)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.mark{width:30px;height:30px;border-radius:8px;background:var(--yel);display:grid;place-items:center;color:#101418;font-weight:800;font-size:15px}
+.who{color:var(--soft);font-size:14px;margin-right:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:var(--soft);font:600 14px Manrope,sans-serif;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+h1{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.02em;margin:28px 0 6px;text-wrap:balance;font-weight:800}
+.sub{color:var(--soft);margin:0 0 22px;max-width:62ch}
+.first{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
+.slab{background:var(--yel);color:#101418;border-radius:18px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:end}
+.slab .k{font-weight:700;font-size:15px}
+.slab .big{font-size:clamp(52px,7vw,88px);font-weight:800;line-height:1;letter-spacing:-.035em;white-space:nowrap}
+.slab .sum{grid-column:1/-1;font-size:14px;color:#3a3420;display:flex;flex-wrap:wrap;gap:4px 14px;border-top:1px solid #10141822;padding-top:10px;margin-top:8px}
+.slab .sum b{white-space:nowrap}
+.status{font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;background:#101418;color:var(--yel);white-space:nowrap;align-self:start}
+.chartbox{margin-top:18px;border:1px solid var(--line);border-radius:18px;padding:16px 18px 8px}
+.chead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:baseline}
+.chead h2{font-size:18px;margin:0;letter-spacing:-.01em}
+.toggle{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);cursor:pointer;min-height:44px}
+.toggle input{width:18px;height:18px;accent-color:#101418}
+.fig{position:relative;height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:600 13px Manrope,sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.phone{background:#101418;border:1px solid light-dark(#101418,#36404a);border-radius:38px;padding:12px;box-shadow:0 1px 0 #ffffff10 inset;max-width:380px;margin-inline:auto;width:100%}
+.screen{background:light-dark(#f2f2f6,#000);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;min-height:560px}
+.sbar{display:flex;justify-content:space-between;font:600 13px Manrope,sans-serif;padding:12px 22px 4px;color:var(--ink)}
+.thread{text-align:center;padding:4px 0 10px;border-bottom:1px solid var(--line);font-size:13px;color:var(--soft)}
+.thread b{display:block;color:var(--ink);font-size:15px}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--yel);color:#101418;display:grid;place-items:center;margin:0 auto 4px;font-weight:800}
+.msgs{padding:14px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.time{text-align:center;font-size:12px;color:var(--soft)}
+.bub{background:light-dark(#e5e5ea,#262628);color:var(--ink);border-radius:18px 18px 18px 6px;padding:10px 13px;font-size:15px;line-height:1.4;max-width:88%;white-space:pre-line}
+.bub.me{align-self:flex-end;background:#2f7de1;color:#fff;border-radius:18px 18px 6px 18px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.btn{font:700 14px Manrope,sans-serif;border-radius:999px;padding:11px 18px;min-height:44px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--bg)}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.note{font-size:13px;color:var(--soft);text-align:center;margin:10px 0 0}
+section{padding-block:34px}
+.lists{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.panel{background:var(--panel);border-radius:18px;padding:18px 18px 12px}
+.panel h3{margin:0 0 4px;font-size:18px;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:12px}
+.panel h3 span{white-space:nowrap}
+.hint{font-size:14px;color:var(--soft);margin:0 0 10px}
+.row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.15fr) 40px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.row.late input[type=date]{color:var(--red);font-weight:700}
+input{font:500 16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;width:100%;min-height:44px}
+input.num{text-align:right;font-variant-numeric:tabular-nums}
+.x{width:40px;height:40px;border-radius:10px;border:0;background:none;color:var(--soft);font-size:22px;cursor:pointer}
+.x:hover{background:var(--line);color:var(--ink)}
+.add{margin-top:8px;background:none;border:1px dashed var(--soft);color:var(--ink);font:600 14px Manrope,sans-serif;border-radius:10px;min-height:44px;width:100%;cursor:pointer}
+.basics{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:14px;margin-bottom:22px}
+.basics label{font-size:14px;font-weight:600;display:grid;gap:6px}
+.basics small{font-weight:500;color:var(--soft)}
+.tag{font-size:12px;font-weight:700;color:var(--red);white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--soft);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.neg{color:var(--red)}
+td.pos{color:var(--grn)}
+tr.low td{background:color-mix(in srgb,var(--red) 10%,transparent);font-weight:700}
+.bk{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.chase li{margin-bottom:8px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding-block:22px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.dialog{position:fixed;inset:0;background:#10141888;display:none;place-items:center;padding:16px;z-index:5}
+.dialog.on{display:grid}
+.card{background:var(--bg);border-radius:18px;padding:22px;max-width:520px;width:100%}
+.card h3{margin:0 0 8px}
+textarea{width:100%;min-height:200px;font:500 15px/1.5 Manrope,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+[hidden]{display:none!important}
+@media(max-width:900px){.first,.bk{grid-template-columns:minmax(0,1fr)}.lists{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.slab{grid-template-columns:minmax(0,1fr)}.status{justify-self:start}.fig{height:240px}.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px}.row .nm{grid-column:1/-1}table{font-size:13px}th,td{padding:7px 4px}.who{width:100%;order:3}}
+@media(prefers-reduced-motion:no-preference){.line{transition:d .4s}.bub{animation:pop .35s ease-out both}.bub:nth-child(3){animation-delay:.15s}.bub:nth-child(4){animation-delay:.3s}@keyframes pop{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><div class="mark">M</div>Monday Check-in</div>
+  <div class="who" id="who"></div>
+  <div class="seg" role="group" aria-label="View">
+    <button id="vOwner" aria-pressed="true">Owner</button><button id="vBook" aria-pressed="false">Bookkeeper</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+<div id="owner">
+  <h1 id="title">Your cash, every Monday morning.</h1>
+  <p class="sub">Not your bank balance. What you can actually spend, after every bill, payroll and tax hold in the next four weeks.</p>
+  <div class="first">
+    <div>
+      <div class="slab">
+        <div><div class="k">Safe to spend this week</div><div class="big" id="safe">$0</div></div>
+        <div class="status" id="status"></div>
+        <div class="sum" id="sum"></div>
+      </div>
+      <div class="chartbox">
+        <div class="chead"><h2 id="chartTitle">Next 4 weeks</h2>
+          <label class="toggle"><input type="checkbox" id="slip"> <span id="slipLbl">What if a client pays late?</span></label></div>
+        <div class="fig"><svg id="chart" role="img" aria-label="Projected cash balance for the next four weeks"></svg></div>
+      </div>
+    </div>
+    <div>
+      <div class="phone"><div class="screen">
+        <div class="sbar"><span>7:30</span><span>5G</span></div>
+        <div class="thread"><div class="avatar">M</div><b>Monday Check-in</b>Text message</div>
+        <div class="msgs" id="msgs"></div>
+      </div></div>
+      <div class="acts"><button class="btn" id="copyMsg">Copy this message</button><button class="btn ghost" id="remind">Draft a payment reminder</button></div>
+      <p class="note">Sample business. Nothing is actually sent.</p>
+    </div>
+  </div>
+
+  <section>
+    <h2 style="font-size:26px;letter-spacing:-.02em;margin:0 0 14px">What goes into it</h2>
+    <div class="basics">
+      <label>Bank balance Monday morning <input class="num" id="bal" inputmode="numeric"></label>
+      <label>Hold for taxes <small>HST and income tax owed</small><input class="num" id="tax" inputmode="numeric"></label>
+      <label>Cushion <small>never dip below this</small><input class="num" id="cush" inputmode="numeric"></label>
+      <label>Your first name <input id="own"></label>
+    </div>
+    <div class="lists">
+      <div class="panel"><h3>Money going out <span id="outT"></span></h3><p class="hint">Bills, payroll, supplier accounts, rent.</p><div id="outL"></div><button class="add" data-add="out">+ Add a bill</button></div>
+      <div class="panel"><h3>Money coming in <span id="inT"></span></h3><p class="hint">Invoices you've sent. Late ones aren't counted until they're paid.</p><div id="inL"></div><button class="add" data-add="in">+ Add an invoice</button></div>
+    </div>
+    <div class="acts" style="justify-content:flex-start"><button class="btn ghost" id="reset">Reset to sample business</button></div>
+  </section>
+</div>
+
+<div id="book" hidden>
+  <h1>Same numbers, for your bookkeeper.</h1>
+  <p class="sub">Your bookkeeper gets this view every Monday too, so they can step in this week instead of at month-end.</p>
+  <div class="bk">
+    <div class="scroll"><table><thead><tr><th>Date</th><th>What</th><th class="n">Amount</th><th class="n">Balance</th></tr></thead><tbody id="ledger"></tbody></table></div>
+    <div class="panel">
+      <h3>To chase this week</h3>
+      <ul class="chase" id="chase"></ul>
+      <h3 style="margin-top:16px">Flags</h3>
+      <ul class="chase" id="flags"></ul>
+      <button class="btn" id="copyBk" style="margin-top:8px">Copy summary for the owner</button>
+    </div>
+  </div>
+</div>
+</main>
+<footer><div class="wrap"><a href="../" style="color:inherit;font-weight:700">Back to the overview and video</a><br>Monday Check-in is a concept by Alex Osborn. Rivera Plumbing &amp; Heating and its numbers are sample data.</div></footer>
+
+<div class="dialog" id="dlg"><div class="card"><h3 id="dlgT">Payment reminder</h3><textarea id="dlgX"></textarea><div class="acts" style="justify-content:flex-end"><button class="btn ghost" id="dlgC">Close</button><button class="btn" id="dlgCopy">Copy</button></div></div></div>
+<div class="toast" id="toast">Copied</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>(n<0?'−':'')+'$'+Math.round(Math.abs(n)).toLocaleString('en-CA');
+const DAY=864e5;
+const now=new Date();now.setHours(0,0,0,0);
+const base=new Date(now);base.setDate(base.getDate()-((base.getDay()+6)%7));
+const addD=n=>{const d=new Date(base);d.setDate(d.getDate()+n);return d};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>{const[y,m,d]=(s||'').split('-').map(Number);return y?new Date(y,m-1,d):null};
+const off=s=>{const d=parse(s);return d?Math.round((d-base)/DAY):null};
+const short=d=>d.toLocaleDateString('en-CA',{month:'short',day:'numeric'});
+const wk=d=>d.toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const H=28;
+
+const sample=()=>({owner:'Maria',biz:'Rivera Plumbing & Heating',bal:31200,tax:2100,cush:1500,
+  out:[['Ferguson supplies',6250,3],['Payroll',9600,4],['Ford truck lease',1180,4],['Shop rent',2800,9],['Insurance',640,10],['Ferguson supplies',3900,13],['Payroll',9600,18],['WSIB premium',1450,22]].map(([n,a,d])=>({n,a,d:iso(addD(d))})),
+  inn:[['Hartley Homes',4200,-12],['Bayview Dental',2850,6],['Lakeshore Condos',7400,15],['Greenway Property Mgmt',3300,24]].map(([n,a,d])=>({n,a,d:iso(addD(d))}))});
+let S;
+try{S=JSON.parse(localStorage.getItem('mci-v1'))}catch(e){S=null}
+if(!S||!S.out)S=sample();
+const save=()=>{try{localStorage.setItem('mci-v1',JSON.stringify(S))}catch(e){}};
+
+function model(skip){
+  const ev=[];
+  S.out.forEach(o=>{const d=off(o.d);if(d!==null&&d>=0&&d<=H)ev.push({d,n:o.n,a:-Math.abs(+o.a||0)})});
+  S.inn.forEach(o=>{const d=off(o.d);if(d!==null&&d>=0&&d<=H&&o!==skip)ev.push({d,n:o.n,a:Math.abs(+o.a||0)})});
+  ev.sort((x,y)=>x.d-y.d||x.a-y.a);
+  const bal=[];let b=+S.bal||0,low=b,lowD=0;
+  for(let i=0;i<=H;i++){ev.filter(e=>e.d===i).forEach(e=>{b+=e.a;e.run=b});bal.push(b);if(b<low){low=b;lowD=i}}
+  const hold=(+S.tax||0)+(+S.cush||0);
+  return{ev,bal,low,lowD,hold,safe:Math.max(0,low-hold)};
+}
+function analyse(){
+  const m=model(null);
+  const late=S.inn.map(o=>({...o,od:off(o.d)})).filter(o=>o.od!==null&&o.od<0).sort((a,b)=>a.od-b.od);
+  const weekOut=m.ev.filter(e=>e.a<0&&e.d<=6);
+  let risk=null;
+  S.inn.forEach(o=>{const d=off(o.d);if(d===null||d<0||d>H)return;const alt=model(o);if(!risk||alt.low<risk.m.low)risk={o,m:alt}});
+  return{m,late,weekOut,risk};
+}
+
+function chart(){
+  const s=$('chart'),W=s.clientWidth,Hh=s.clientHeight;if(!W)return;
+  const A=analyse(),m=A.m,alt=$('slip').checked&&A.risk?A.risk.m:null;
+  const L=W<520?44:62,R=W<520?10:18,T=18,B=30;
+  const vals=[...m.bal,m.hold,0,...(alt?alt.bal:[])];
+  let mx=Math.max(...vals),mn=Math.min(...vals);mx=Math.ceil(mx*1.08/5000)*5000;mn=mn<0?Math.floor(mn/5000)*5000:0;
+  const x=i=>L+(W-L-R)*i/H,y=v=>T+(Hh-T-B)*(1-(v-mn)/(mx-mn));
+  const step=b=>{let p=`M${x(0)},${y(b[0])}`;for(let i=1;i<=H;i++)p+=`H${x(i)}V${y(b[i])}`;return p+`H${x(H)}`};
+  let g='';
+  const tk=W<520?10000:5000;
+  for(let v=mn;v<=mx;v+=tk)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v===0?'$0':(v<0?'−$':'$')+Math.abs(v)/1000+'k'}</text>`;
+  for(let i=0;i<=H;i+=(W<520?14:7))g+=`<text x="${x(i)}" y="${Hh-8}" text-anchor="${i===H?'end':i===0?'start':'middle'}">${short(addD(i))}</text>`;
+  const area=step(m.bal)+`V${y(Math.max(mn,0))}H${x(0)}Z`;
+  g+=`<path d="${area}" fill="color-mix(in srgb,var(--ink) 9%,transparent)"/>`;
+  g+=`<line x1="${L}" x2="${W-R}" y1="${y(m.hold)}" y2="${y(m.hold)}" stroke="var(--red)" stroke-dasharray="5 5"/>`;
+  g+=`<text x="${L+8}" y="${y(m.hold)-8}" style="fill:var(--red)">${W<520?'Hold':'Keep at least'} ${fmt(m.hold)}</text>`;
+  if(alt)g+=`<path d="${step(alt.bal)}" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-dasharray="7 5"/>`;
+  g+=`<path class="line" d="${step(m.bal)}" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+  const P=alt||m,px=x(P.lowD)+ (x(P.lowD+1)-x(P.lowD))/2,py=y(P.low),left=px>W*.6;
+  g+=`<circle cx="${px}" cy="${py}" r="6" fill="${P.low<m.hold?'var(--red)':'var(--ink)'}" stroke="var(--bg)" stroke-width="3"/>`;
+  g+=`<text x="${px+(left?8:-8)}" y="${py-14}" text-anchor="${left?'end':'start'}" style="fill:var(--ink)">${W<520?'Low':'Low point'} ${fmt(P.low)}${W<520?'':', '+wk(addD(P.lowD))}</text>`;
+  s.innerHTML=g;
+}
+
+function render(){
+  const A=analyse(),m=A.m,r=A.risk;
+  $('who').textContent=S.biz+' · sample data';
+  $('safe').textContent=fmt(m.safe);
+  const ok=m.low>=m.hold;
+  $('status').textContent=ok?(r&&r.m.low<m.hold?'Watch one invoice':'On track'):'Short in '+Math.max(1,Math.ceil((m.lowD+1)/7))+' wk';
+  $('status').style.background=ok?'#101418':'#c8281e';$('status').style.color=ok?'#ffd84a':'#fff';
+  $('sum').innerHTML=`<span>Lowest point coming <b>${fmt(m.low)}</b></span><span>minus taxes <b>${fmt(+S.tax||0)}</b></span><span>minus cushion <b>${fmt(+S.cush||0)}</b></span><span>Bank shows <b>${fmt(+S.bal||0)}</b></span>`;
+  $('chartTitle').textContent='Next 4 weeks, from Monday '+short(addD(0));
+  $('slipLbl').textContent=r?`What if ${r.o.n} pays late?`:'What if a client pays late?';
+  const outW=A.weekOut.reduce((t,e)=>t-e.a,0);
+  const big=A.weekOut.slice().sort((a,b)=>a.a-b.a).slice(0,3).map(e=>e.n.split(' ')[0].toLowerCase()==='payroll'?'payroll':e.n).join(', ');
+  const L=A.late[0];
+  let heads='';
+  const dip=M=>M.low<0?`you'd be overdrawn by ${fmt(-M.low)}`:`you'd dip ${fmt(M.hold-M.low)} into your tax money`;
+  if(!ok)heads=`Heads up: on ${wk(addD(m.lowD))} ${dip(m)}.`+(L?` Getting ${L.n}'s ${fmt(L.a)} in ${L.a>=m.hold-m.low?'fixes it':'helps'}.`:'');
+  else if(r&&r.m.low<m.hold)heads=`Heads up: if ${r.o.n} pays late, on ${wk(addD(r.m.lowD))} ${dip(r.m)}.`+(L?` Worth chasing ${L.n} today.`:'');
+  else heads='Nothing to worry about in the next four weeks.';
+  const msg=[`Morning ${S.owner||'there'}, here's your Monday check-in.`,
+   `Safe to spend this week: ${fmt(m.safe)}`+(outW?`\nGoing out by Sunday: ${fmt(outW)} (${big})`:'')+(L?`\n${L.n} owes you ${fmt(L.a)}, ${-L.od} days late`:''),
+   heads];
+  $('msgs').innerHTML=`<div class="time">Monday ${short(addD(0))}, 7:30 AM</div>`+msg.map(t=>`<div class="bub">${esc(t)}</div>`).join('')+(L?`<div class="bub me">Send ${esc(L.n)} a reminder</div>`:'');
+  $('msgs').dataset.text=msg.join('\n\n');
+  const tot=a=>fmt(a.reduce((t,o)=>t+(+o.a||0),0));
+  $('outT').textContent=tot(S.out);$('inT').textContent=tot(S.inn);
+  ['out','inn'].forEach(k=>{const el=$(k==='out'?'outL':'inL');if(el.contains(document.activeElement))return;
+    el.innerHTML=S[k].map((o,i)=>{const d=off(o.d),late=k==='inn'&&d!==null&&d<0;return`<div class="row${late?' late':''}"><input class="nm" aria-label="Name" data-k="${k}" data-i="${i}" data-f="n" value="${esc(o.n)}"><input class="num" aria-label="Amount" inputmode="numeric" data-k="${k}" data-i="${i}" data-f="a" value="${esc(Number(o.a||0).toLocaleString('en-CA'))}"><input type="date" aria-label="${k==='out'?'Due':'Expected'}" data-k="${k}" data-i="${i}" data-f="d" value="${esc(o.d)}"><button class="x" aria-label="Remove" data-del="${k}" data-i="${i}">×</button></div>`}).join('')});
+  [['bal','bal'],['tax','tax'],['cush','cush']].forEach(([id,k])=>{if(document.activeElement!==$(id))$(id).value=Number(S[k]||0).toLocaleString('en-CA')});
+  if(document.activeElement!==$('own'))$('own').value=S.owner||'';
+  $('ledger').innerHTML=`<tr><td>${wk(addD(0))}</td><td>Opening balance</td><td class="n"></td><td class="n">${fmt(+S.bal||0)}</td></tr>`+m.ev.map(e=>`<tr class="${e.run===m.low&&e.d===m.lowD?'low':''}"><td>${wk(addD(e.d))}</td><td>${esc(e.n)}</td><td class="n ${e.a<0?'neg':'pos'}">${e.a<0?'−':'+'}${fmt(Math.abs(e.a))}</td><td class="n">${fmt(e.run)}</td></tr>`).join('');
+  $('chase').innerHTML=A.late.length?A.late.map(o=>`<li><b>${esc(o.n)}</b>, ${fmt(o.a)}, ${-o.od} days late</li>`).join(''):'<li>No late invoices.</li>';
+  const fl=[];
+  if(!ok)fl.push(`Projected ${fmt(m.hold-m.low)} under the hold on ${wk(addD(m.lowD))}.`);
+  if(r&&r.m.low<m.hold&&ok)fl.push(`Depends on ${r.o.n} (${fmt(r.o.a)}) paying on time. If they're late, the balance hits ${fmt(r.m.low)} on ${wk(addD(r.m.lowD))}.`);
+  if(outW>(+S.bal||0)*.5)fl.push(`Heavy week: ${fmt(outW)} going out, ${Math.round(outW/(+S.bal||1)*100)}% of the balance.`);
+  if(!fl.length)fl.push('No flags this week.');
+  $('flags').innerHTML=fl.map(f=>`<li>${esc(f)}</li>`).join('');
+  $('flags').dataset.text=fl.join('\n');
+  chart();
+}
+
+const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),1400)};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){openDlg('Copy this text',t)}};
+const openDlg=(t,x)=>{$('dlgT').textContent=t;$('dlgX').value=x;$('dlg').classList.add('on');$('dlgX').focus()};
+const num=v=>Number(String(v).replace(/[^0-9.\-]/g,''))||0;
+
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset.k;
+  if(k){const o=S[k][+t.dataset.i];o[t.dataset.f]=t.dataset.f==='a'?num(t.value):t.value}
+  else if(['bal','tax','cush'].includes(t.id))S[t.id]=num(t.value);
+  else if(t.id==='own')S.owner=t.value.trim();
+  else return;
+  save();render()});
+document.addEventListener('focusout',e=>{if(e.target.matches('input'))setTimeout(render,0)});
+document.addEventListener('click',e=>{const t=e.target;
+  if(t.dataset.del){S[t.dataset.del].splice(+t.dataset.i,1);save();render()}
+  if(t.dataset.add){const k=t.dataset.add==='in'?'inn':'out';S[k].push({n:k==='inn'?'New client':'New bill',a:0,d:iso(addD(7))});save();render();const ins=document.querySelectorAll(`[data-k="${k}"][data-f="n"]`);ins[ins.length-1]?.select()}});
+$('slip').addEventListener('change',chart);
+$('reset').addEventListener('click',()=>{S=sample();save();render();toast('Sample restored')});
+$('copyMsg').addEventListener('click',()=>copy($('msgs').dataset.text));
+$('remind').addEventListener('click',()=>{const L=analyse().late[0];if(!L){toast('No late invoices');return}
+  openDlg('Payment reminder to '+L.n,`Hi ${L.n} team,\n\nJust a friendly reminder that our invoice for ${fmt(L.a)} was due on ${short(parse(L.d))}, so it's now ${-L.od} days past due.\n\nCould you let me know when we can expect payment? Happy to resend the invoice if that helps.\n\nThanks,\n${S.owner||''}\n${S.biz}`)});
+$('dlgC').addEventListener('click',()=>$('dlg').classList.remove('on'));
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').classList.remove('on')});
+$('dlgCopy').addEventListener('click',()=>copy($('dlgX').value));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('dlg').classList.remove('on')});
+$('copyBk').addEventListener('click',()=>copy($('msgs').dataset.text+'\n\nFlags:\n'+$('flags').dataset.text));
+const view=v=>{$('owner').hidden=v!=='owner';$('book').hidden=v!=='book';$('vOwner').setAttribute('aria-pressed',v==='owner');$('vBook').setAttribute('aria-pressed',v==='book');if(v==='owner')chart();if(location.hash!=='#'+(v==='book'?'bookkeeper':'owner'))history.replaceState(null,'','#'+(v==='book'?'bookkeeper':'owner'))};
+$('vOwner').addEventListener('click',()=>view('owner'));$('vBook').addEventListener('click',()=>view('book'));
+window.addEventListener('hashchange',()=>view(location.hash==='#bookkeeper'?'book':'owner'));
+const ro=new ResizeObserver(chart);ro.observe($('chart'));
+render();
+if(location.hash==='#bookkeeper')view('book');
+}
+</script>
+</body>
+</html>
